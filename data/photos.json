@@ -1,0 +1,67 @@
+{
+  "33009": {
+    "county": "Grafton County",
+    "state": "NH",
+    "state_name": "New Hampshire",
+    "lat": 43.703706,
+    "lon": -72.288658,
+    "date": "2026-06-01",
+    "time": "00:07",
+    "caption": "Baker Library at Dartmouth College",
+    "thumb": "img/thumb/33009.jpg?v=1796285599",
+    "full": "img/full/33009.jpg?v=1796285599",
+    "source": "IMG_2375.JPEG"
+  },
+  "36097": {
+    "county": "Schuyler County",
+    "state": "NY",
+    "state_name": "New York",
+    "lat": 42.34485,
+    "lon": -76.850508,
+    "date": "2026-12-02",
+    "time": "14:46",
+    "caption": "Shequaga Falls",
+    "thumb": "img/thumb/36097.jpg?v=1796285600",
+    "full": "img/full/36097.jpg?v=1796285600",
+    "source": "IMG_4318.JPEG"
+  },
+  "36099": {
+    "county": "Seneca County",
+    "state": "NY",
+    "state_name": "New York",
+    "lat": 42.901325,
+    "lon": -76.865381,
+    "date": "2026-12-02",
+    "time": "12:33",
+    "caption": "Lock on the Cayuga and Seneca Canal",
+    "thumb": "img/thumb/36099.jpg?v=1796285600",
+    "full": "img/full/36099.jpg?v=1796285600",
+    "source": "IMG_4268.JPEG"
+  },
+  "36123": {
+    "county": "Yates County",
+    "state": "NY",
+    "state_name": "New York",
+    "lat": 42.660781,
+    "lon": -77.004111,
+    "date": "2026-12-02",
+    "time": "15:36",
+    "caption": "Seneca Falls",
+    "thumb": "img/thumb/36123.jpg?v=1796285600",
+    "full": "img/full/36123.jpg?v=1796285600",
+    "source": "IMG_4328.JPEG"
+  },
+  "50027": {
+    "county": "Windsor County",
+    "state": "VT",
+    "state_name": "Vermont",
+    "lat": 43.641725,
+    "lon": -72.406372,
+    "date": "2026-11-02",
+    "time": "16:15",
+    "caption": "Deweys Mills Dam",
+    "thumb": "img/thumb/50027.jpg?v=1796285599",
+    "full": "img/full/50027.jpg?v=1796285599",
+    "source": "IMG_4171.JPEG"
+  }
+}

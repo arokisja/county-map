@@ -1,0 +1,11 @@
+# Your original photos stay on your computer only
+photos_inbox/
+
+# Census boundary files (downloaded automatically, ~11 MB)
+boundaries/
+
+# Python and system clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Change the text inside <title> to rename the browser tab -->
+  <title>County by County</title>
+
+  <!-- Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- ===== The map area ===== -->
+    <main class="map-wrap" id="map-wrap">
+      <header class="title-block">
+        <!-- Change this heading to rename the site -->
+        <h1>County by County</h1>
+        <p class="counter" id="counter">Loading map…</p>
+        <button class="back-btn" id="back-btn" type="button" hidden>Show whole country</button>
+      </header>
+
+      <svg id="map" role="img" aria-label="Map of US counties, with photographed counties filled in by their photo"></svg>
+
+      <!-- Small label that follows the mouse -->
+      <div class="tooltip" id="tooltip" hidden></div>
+
+      <!-- Shown only if something goes wrong while loading -->
+      <div class="message" id="message" hidden></div>
+
+      <!-- Credit for the street map (required by OpenStreetMap) -->
+      <div class="map-credit" id="map-credit" hidden>
+        Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors
+      </div>
+    </main>
+
+    <!-- ===== The side panel (hidden until you click a county) ===== -->
+    <aside class="panel" id="panel" aria-live="polite" hidden>
+      <button class="close-btn" id="close-btn" type="button" aria-label="Close panel">×</button>
+      <a class="panel-photo-link" id="panel-photo-link" target="_blank" rel="noopener">
+        <img class="panel-photo" id="panel-photo" alt="">
+      </a>
+      <div class="panel-body">
+        <h2 id="panel-title"></h2>
+        <p class="panel-state" id="panel-state"></p>
+        <p class="panel-caption" id="panel-caption"></p>
+        <dl class="panel-facts" id="panel-facts"></dl>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Libraries: D3 draws the map, topojson-client unpacks the county shapes -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+
+  <!-- Our own code -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+/* =========================================================
+   Colors and fonts. Change these to restyle the whole site.
+   The palette borrows from aeronautical charts: pale blue
+   paper, slate lines, and chart magenta for the highlight.
+   ========================================================= */
+:root {
+  --water:        #DCE5E9;  /* background behind the map */
+  --land:         #F6F7F5;  /* counties without a photo   */
+  --county-line:  #B5C3CA;
+  --state-line:   #4A6472;
+  --ink:          #1C2B33;  /* main text                  */
+  --ink-soft:     #5B6E78;  /* secondary text             */
+  --panel-bg:     #FFFFFF;
+  --highlight:    #A3216E;  /* selected county            */
+  --star-fill:    #FFFFFF;
+  --star-line:    #1C2B33;
+
+  --font-body:    "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --water:       #0F1A20;
+    --land:        #1D2A31;
+    --county-line: #33454E;
+    --state-line:  #8AA3AF;
+    --ink:         #E4ECEF;
+    --ink-soft:    #9AAEB8;
+    --panel-bg:    #16232A;
+    --highlight:   #E067AE;
+    --star-fill:   #FFFFFF;
+    --star-line:   #0F1A20;
+    color-scheme: dark;
+  }
+}
+
+/* Make the "hidden" attribute always win */
+[hidden] { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--water);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   Page layout: map on the left, panel on the right.
+   On phones the panel moves underneath the map.
+   ========================================================= */
+.layout {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.map-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+
+.panel {
+  flex: 0 0 380px;
+  max-width: 42vw;
+  background: var(--panel-bg);
+  border-left: 1px solid var(--county-line);
+  overflow-y: auto;
+  position: relative;
+}
+
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  .panel {
+    flex: 0 0 55%;
+    max-width: none;
+    border-left: none;
+    border-top: 1px solid var(--county-line);
+  }
+}
+
+/* =========================================================
+   Title block in the top-left corner of the map
+   ========================================================= */
+.title-block {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  z-index: 2;
+  pointer-events: none;           /* clicks pass through to the map... */
+}
+.title-block button { pointer-events: auto; }  /* ...except the button */
+
+.title-block h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.counter {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+.counter strong { color: var(--ink); font-weight: 500; }
+
+.back-btn {
+  margin-top: 12px;
+  font: 500 0.95rem var(--font-body);
+  color: var(--ink);
+  background: var(--panel-bg);
+  border: 1px solid var(--state-line);
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.back-btn:hover { background: var(--land); }
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--highlight);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   Map shapes
+   ========================================================= */
+.ocean { fill: var(--water); }
+
+.county {
+  fill: var(--land);
+  stroke: var(--county-line);
+  stroke-width: 0.5px;
+  cursor: pointer;
+  transition: opacity 300ms;
+}
+.county:hover {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+}
+
+/* The selected county. !important beats the photo fill. */
+.county.selected {
+  fill: var(--land) !important;
+}
+
+.state-borders {
+  fill: none;
+  stroke: var(--state-line);
+  stroke-width: 1.2px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.nation-border {
+  fill: none;
+  stroke: var(--state-line);
+  stroke-width: 1.5px;
+  pointer-events: none;
+}
+
+.star {
+  fill: var(--star-fill);
+  stroke: var(--star-line);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Tooltip and error message
+   ========================================================= */
+.tooltip {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--panel-bg);
+  color: var(--ink);
+  border: 1px solid var(--county-line);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transform: translate(12px, -50%);
+}
+.tooltip .tip-sub { color: var(--ink-soft); }
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 4;
+}
+.message > div {
+  max-width: 34rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--state-line);
+  border-radius: 6px;
+  padding: 20px 24px;
+}
+.message h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+.message code {
+  background: var(--land);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* =========================================================
+   Side panel contents
+   ========================================================= */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.panel-photo-link { display: block; }
+.panel-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--land);
+}
+
+.panel-body { padding: 18px 24px 28px; }
+
+.panel-body h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+.panel-state {
+  margin: 2px 0 14px;
+  color: var(--ink-soft);
+}
+.panel-caption {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+  max-width: 60ch;
+}
+.panel-caption:empty { display: none; }
+
+.panel-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 0.95rem;
+}
+.panel-facts dt { color: var(--ink-soft); }
+.panel-facts dd { margin: 0; }
+.panel-facts a { color: var(--highlight); }
+
+/* Panel text when the county has no photo yet */
+.panel.empty .panel-body { padding-top: 56px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .county { transition: none; }
+}
+
+/* =========================================================
+   Version 2: state buttons, faded neighbors, street map
+   ========================================================= */
+.state-hit {
+  fill: transparent;
+  stroke: none;
+  cursor: pointer;
+}
+.state-hit:hover {
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+}
+
+.neighbors {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.selected-outline {
+  fill: none;
+  stroke: var(--highlight);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.map-credit {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  z-index: 2;
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: var(--panel-bg);
+  opacity: 0.85;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.map-credit a { color: inherit; }
