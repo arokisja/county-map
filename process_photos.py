@@ -51,11 +51,14 @@ FULL_DIR = ROOT / "img" / "full"
 DATA_FILE = ROOT / "data" / "photos.json"
 MANUAL_CSV = ROOT / "manual_locations.csv"
 
-# Census county boundaries (2018 vintage, which matches the county codes the map uses)
+# Census county boundaries (2025, the newest available). build_map.py makes the
+# website's map from this same file, so the map and this script always agree.
+# To move to a newer year later, change 2025 in the three lines below, then run
+# build_map.py and process_photos.py --rebuild.
 BOUNDARY_DIR = ROOT / "boundaries"
-BOUNDARY_URL = "https://www2.census.gov/geo/tiger/GENZ2018/shp/cb_2018_us_county_500k.zip"
-BOUNDARY_ZIP = BOUNDARY_DIR / "cb_2018_us_county_500k.zip"
-BOUNDARY_SHP = BOUNDARY_DIR / "cb_2018_us_county_500k.shp"
+BOUNDARY_URL = "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_county_500k.zip"
+BOUNDARY_ZIP = BOUNDARY_DIR / "cb_2025_us_county_500k.zip"
+BOUNDARY_SHP = BOUNDARY_DIR / "cb_2025_us_county_500k.shp"
 
 THUMB_SIZE = 480     # longest side in pixels, used to fill the county on the map
 FULL_SIZE = 1800     # longest side in pixels, shown in the side panel
@@ -86,13 +89,6 @@ STATES = {
     "50": ("VT", "Vermont"), "51": ("VA", "Virginia"), "53": ("WA", "Washington"),
     "54": ("WV", "West Virginia"), "55": ("WI", "Wisconsin"), "56": ("WY", "Wyoming"),
 }
-
-# Census "LSAD" codes -> the word that follows the name ("Onondaga County", "Orleans Parish")
-LSAD_SUFFIX = {
-    "06": "County", "15": "Parish", "04": "Borough", "03": "City and Borough",
-    "05": "Census Area", "12": "Municipality", "25": "city", "00": "",
-}
-
 
 # ---------- Reading location and date from the photo ----------
 GPS_IFD = 0x8825
@@ -199,8 +195,8 @@ def find_county(counties, lat, lon):
         note = f" (just offshore; using nearest county, {km:.1f} km away)"
 
     state_abbr, state_name = STATES[row["STATEFP"]]
-    suffix = LSAD_SUFFIX.get(str(row.get("LSAD", "06")), "County")
-    name = f"{row['NAME']} {suffix}".strip()
+    # Full official name, e.g. "Onondaga County", "Orleans Parish", "Capitol Planning Region"
+    name = row.get("NAMELSAD") or f"{row['NAME']} County"
     return {
         "fips": row["GEOID"],
         "county": name,
@@ -220,6 +216,7 @@ def parse_time(text):
         except ValueError:
             pass
     return None
+
 
 def load_manual():
     """Read manual_locations.csv into {filename: {lat, lon, date, caption}}."""
@@ -247,7 +244,7 @@ def load_manual():
                 if parsed is None:
                     print(f"  ! manual_locations.csv line {i}: time should look like 14:30 or 2:30 PM")
                 else:
-                    fix["time"] = parsed                
+                    fix["time"] = parsed
             if (row.get("caption") or "").strip():
                 fix["caption"] = row["caption"].strip()
             fixes[name.lower()] = fix

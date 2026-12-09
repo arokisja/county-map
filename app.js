@@ -25,8 +25,8 @@
 // Where your photo list lives (made by process_photos.py)
 const PHOTOS_FILE = "data/photos.json";
 
-// County and state outlines (free Census-based data, loaded from a CDN)
-const MAP_FILE = "https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json";
+// County outlines, made by build_map.py from the latest Census boundaries
+const MAP_FILE = "data/us-counties.json";
 
 // Street-map images. OpenStreetMap is free for light personal use, as long as
 // the credit line in the corner stays visible.
@@ -53,14 +53,22 @@ const ALASKA_BOX = {
   geometry: { type: "MultiPoint", coordinates: [[-179.5, 51.0], [-129.5, 71.5]] }
 };
 
-// FIPS codes for the 50 states + DC. Territories are left out because
+// The 50 states + DC, by FIPS code. Territories are left out because
 // the national projection can't place them.
-const STATE_FIPS = new Set([
-  "01","02","04","05","06","08","09","10","11","12","13","15","16","17",
-  "18","19","20","21","22","23","24","25","26","27","28","29","30","31",
-  "32","33","34","35","36","37","38","39","40","41","42","44","45","46",
-  "47","48","49","50","51","53","54","55","56"
-]);
+const STATE_NAMES = {
+  "01": "Alabama", "02": "Alaska", "04": "Arizona", "05": "Arkansas", "06": "California",
+  "08": "Colorado", "09": "Connecticut", "10": "Delaware", "11": "District of Columbia",
+  "12": "Florida", "13": "Georgia", "15": "Hawaii", "16": "Idaho", "17": "Illinois",
+  "18": "Indiana", "19": "Iowa", "20": "Kansas", "21": "Kentucky", "22": "Louisiana",
+  "23": "Maine", "24": "Maryland", "25": "Massachusetts", "26": "Michigan", "27": "Minnesota",
+  "28": "Mississippi", "29": "Missouri", "30": "Montana", "31": "Nebraska", "32": "Nevada",
+  "33": "New Hampshire", "34": "New Jersey", "35": "New Mexico", "36": "New York",
+  "37": "North Carolina", "38": "North Dakota", "39": "Ohio", "40": "Oklahoma", "41": "Oregon",
+  "42": "Pennsylvania", "44": "Rhode Island", "45": "South Carolina", "46": "South Dakota",
+  "47": "Tennessee", "48": "Texas", "49": "Utah", "50": "Vermont", "51": "Virginia",
+  "53": "Washington", "54": "West Virginia", "55": "Wisconsin", "56": "Wyoming"
+};
+const STATE_FIPS = new Set(Object.keys(STATE_NAMES));
 
 
 // ---------- Page elements we'll update ----------
@@ -82,6 +90,7 @@ const panelFacts = document.getElementById("panel-facts");
 
 // ---------- Variables that change while you use the page ----------
 let us;                       // the downloaded outlines
+let countyObject;             // the county layer inside that file
 let counties = [];            // every county shape
 let states = [];              // every state shape
 let stateMesh;                // lines between states
@@ -136,7 +145,8 @@ async function init() {
     console.error(err);
     showMessage(
       "The county outlines didn't load",
-      "The map downloads county shapes from the internet. Check your connection and refresh."
+      "data/us-counties.json is missing or unreadable. In VS Code's terminal, run " +
+      "<code>python build_map.py</code> to make it, then refresh."
     );
     return;
   }
@@ -170,11 +180,24 @@ function drawNational() {
   nationalProjection = d3.geoAlbersUsa().scale(1300).translate([WIDTH / 2, HEIGHT / 2]);
   nationalPath = d3.geoPath(nationalProjection);
 
-  counties = topojson.feature(us, us.objects.counties).features
-    .filter(d => STATE_FIPS.has(fipsOf(d).slice(0, 2)));
-  states = topojson.feature(us, us.objects.states).features
-    .filter(d => STATE_FIPS.has(pad(d.id, 2)));
-  stateMesh = topojson.mesh(us, us.objects.states, (a, b) => a !== b);
+  // The map file holds one layer, the counties. States and borders are built from it.
+  countyObject = Object.values(us.objects)[0];
+  const countyGeoms = countyObject.geometries.filter(g => STATE_FIPS.has(fipsOf(g).slice(0, 2)));
+  counties = countyGeoms.map(g => fixWinding(topojson.feature(us, g)));
+
+  // Each state's outline = its counties merged together
+  d3.group(countyGeoms, g => fipsOf(g).slice(0, 2)).forEach((geoms, st) => {
+    states.push({
+      type: "Feature",
+      id: st,
+      properties: { name: STATE_NAMES[st] },
+      geometry: fixWinding(topojson.merge(us, geoms))
+    });
+  });
+
+  // Borders between counties in different states
+  stateMesh = topojson.mesh(us, countyObject,
+    (a, b) => a !== b && fipsOf(a).slice(0, 2) !== fipsOf(b).slice(0, 2));
 
   states.forEach(s => {
     stateNames.set(pad(s.id, 2), s.properties.name);
@@ -225,7 +248,7 @@ function drawNational() {
     .attr("vector-effect", "non-scaling-stroke");
 
   nationalG.append("path")
-    .datum(topojson.feature(us, us.objects.nation))
+    .datum(topojson.mesh(us, countyObject, (a, b) => a === b))   // the outer edge of the country
     .attr("class", "nation-border")
     .attr("d", nationalPath)
     .attr("vector-effect", "non-scaling-stroke");
@@ -345,7 +368,7 @@ function buildStateView(st) {
       .on("click", (event, d) => { event.stopPropagation(); selectCounty(d); })
       .on("pointerenter", function () { d3.select(this).raise(); })
       .on("pointermove", (event, d) =>
-        showTooltip(event, d.properties.name, photos[fipsOf(d)] ? "Photographed" : "No photo yet"))
+        showTooltip(event, countyName(d), photos[fipsOf(d)] ? "Photographed" : "No photo yet"))
       .on("pointerleave", hideTooltip);
 
   stateBorderPath.attr("d", statePath(stateMesh));
@@ -432,27 +455,32 @@ function selectCounty(d) {
   clearSelection();
   selected = d;
   const fips = fipsOf(d);
+  const photo = photos[fips];
 
   stateCountyPaths.filter(c => fipsOf(c) === fips).classed("selected", true);
 
-  // The street map is trimmed to this outline, with a magenta border on top
+  // Magenta border around the selected county
   const outline = statePath(d);
-  clipShape.attr("d", outline);
   outlinePath.attr("d", outline);
 
-  const photo = photos[fips];
-  if (photo && Number.isFinite(photo.lat) && Number.isFinite(photo.lon)) {
-    starPoint = stateProjection([photo.lon, photo.lat]);
-    starLayer.append("path")
-      .attr("class", "star")
-      .attr("d", d3.symbol(d3.symbolStar, STAR_SIZE)())
-      .attr("vector-effect", "non-scaling-stroke");
-    positionStar();
+  if (photo) {
+    // Street map, trimmed to the county's shape (photographed counties only)
+    clipShape.attr("d", outline);
+    if (mapCredit) mapCredit.hidden = false;
+    scheduleTiles(true);
+
+    // Star where the photo was taken
+    if (Number.isFinite(photo.lat) && Number.isFinite(photo.lon)) {
+      starPoint = stateProjection([photo.lon, photo.lat]);
+      starLayer.append("path")
+        .attr("class", "star")
+        .attr("d", d3.symbol(d3.symbolStar, STAR_SIZE)())
+        .attr("vector-effect", "non-scaling-stroke");
+      positionStar();
+    }
   }
 
   openPanel(d, photo);
-  if (mapCredit) mapCredit.hidden = false;
-  scheduleTiles(true);
 }
 
 function clearSelection() {
@@ -504,7 +532,7 @@ function scheduleTiles(recompute) {
 }
 
 function updateTiles(recompute) {
-  if (!selected || !stateProjection) return;
+  if (!selected || !photos[fipsOf(selected)] || !stateProjection) return;
 
   const rect = svg.node().getBoundingClientRect();
   if (!rect.width || !rect.height) return;
@@ -591,11 +619,11 @@ function openPanel(d, photo) {
 
   if (photo) {
     photoImg.src = photo.full;
-    photoImg.alt = photo.caption || `Photo taken in ${photo.county || d.properties.name}`;
+    photoImg.alt = photo.caption || `Photo taken in ${photo.county || countyName(d)}`;
     photoLink.href = photo.full;
     photoLink.hidden = false;
 
-    panelTitle.textContent = photo.county || d.properties.name;
+    panelTitle.textContent = photo.county || countyName(d);
     panelCap.textContent = photo.caption || "";
 
     if (photo.date) {
@@ -613,8 +641,17 @@ function openPanel(d, photo) {
   } else {
     photoLink.hidden = true;
     photoImg.removeAttribute("src");
-    panelTitle.textContent = d.properties.name;
+    panelTitle.textContent = countyName(d);
     panelCap.textContent = "No photo yet.";
+
+    // Link to the county in Google Maps, for planning a visit
+    const place = `${countyName(d)}, ${stateNames.get(st) || ""}`;
+    const link = document.createElement("a");
+    link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "View on Google Maps";
+    addFact("Map", link);
   }
 
   panelState.textContent = stateNames.get(st) || "";
@@ -687,8 +724,37 @@ function updateCounter() {
 
 
 // ---------- Small helpers ----------
-function fipsOf(feature) {
-  return pad(feature.id, 5);       // county codes are 5 digits, e.g. "36067"
+// A county's 5-digit code, e.g. "36067". Works for features and for the raw
+// shapes inside the map file.
+function fipsOf(item) {
+  const p = item.properties || {};
+  return pad(p.fips ?? p.GEOID ?? item.id ?? "", 5);
+}
+
+// A county's full name, e.g. "Onondaga County" or "Capitol Planning Region"
+function countyName(d) {
+  const p = d.properties || {};
+  return p.name ?? p.NAMELSAD ?? p.NAME ?? fipsOf(d);
+}
+
+// D3 reads a shape's outline by the direction it runs: an outer edge has to go
+// one way and a hole the other. If an outer edge runs backwards, D3 thinks the
+// shape is the whole world minus that county and paints over the entire map.
+// This flips any outline that runs the wrong way.
+function fixWinding(item) {
+  const geometry = item.type === "Feature" ? item.geometry : item;
+  const polygons = geometry.type === "Polygon" ? [geometry.coordinates]
+                 : geometry.type === "MultiPolygon" ? geometry.coordinates
+                 : [];
+  polygons.forEach(rings => {
+    rings.forEach((ring, i) => {
+      const area = d3.geoArea({ type: "Polygon", coordinates: [ring] });
+      const isOuterEdge = i === 0;
+      // An outer edge should enclose a small area; a hole, nearly the whole globe
+      if (isOuterEdge ? area > 2 * Math.PI : area < 2 * Math.PI) ring.reverse();
+    });
+  });
+  return item;
 }
 
 function pad(value, length) {

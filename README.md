@@ -218,8 +218,6 @@ After editing a web file, save it and refresh the browser. The server doesn't ne
 
 **Something else looks wrong on the page.** Press `F12` in the browser and click the **Console** tab. Errors show up there in red, and copying that text is the fastest way to get help.
 
-**Connecticut looks different from current maps.** The map uses the county lines from before Connecticut replaced its 8 counties with planning regions in 2022. The script uses the same older boundaries so the two always agree.
-
 ---
 
 ## Part 8: How the pieces fit together
