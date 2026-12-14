@@ -8,9 +8,35 @@
     "date": "2026-06-01",
     "time": "00:07",
     "caption": "Baker Library at Dartmouth College",
-    "thumb": "img/thumb/33009.jpg?v=1796798868",
-    "full": "img/full/33009.jpg?v=1796798868",
+    "thumb": "img/thumb/33009.jpg?v=1797290837",
+    "full": "img/full/33009.jpg?v=1797290837",
     "source": "IMG_2375.JPEG"
+  },
+  "36011": {
+    "county": "Cayuga County",
+    "state": "NY",
+    "state_name": "New York",
+    "lat": 42.812442,
+    "lon": -76.342981,
+    "date": "2026-12-14",
+    "time": "10:37",
+    "caption": "",
+    "thumb": "img/thumb/36011.jpg?v=1797290840",
+    "full": "img/full/36011.jpg?v=1797290840",
+    "source": "IMG_4808.HEIC"
+  },
+  "36023": {
+    "county": "Cortland County",
+    "state": "NY",
+    "state_name": "New York",
+    "lat": 42.782519,
+    "lon": -76.03315,
+    "date": "2026-12-14",
+    "time": "15:31",
+    "caption": "",
+    "thumb": "img/thumb/36023.jpg?v=1797290840",
+    "full": "img/full/36023.jpg?v=1797290840",
+    "source": "IMG_4921.JPEG"
   },
   "36045": {
     "county": "Jefferson County",
@@ -21,8 +47,8 @@
     "date": "2026-12-08",
     "time": "16:09",
     "caption": "Eel Bay, Wellesley Island State Park",
-    "thumb": "img/thumb/36045.jpg?v=1796798869",
-    "full": "img/full/36045.jpg?v=1796798869",
+    "thumb": "img/thumb/36045.jpg?v=1797290840",
+    "full": "img/full/36045.jpg?v=1797290840",
     "source": "IMG_4753.JPEG"
   },
   "36049": {
@@ -34,8 +60,8 @@
     "date": "2026-12-08",
     "time": "10:33",
     "caption": "Maple Ridge Wind Farm",
-    "thumb": "img/thumb/36049.jpg?v=1796798869",
-    "full": "img/full/36049.jpg?v=1796798869",
+    "thumb": "img/thumb/36049.jpg?v=1797290839",
+    "full": "img/full/36049.jpg?v=1797290839",
     "source": "IMG_4628.JPEG"
   },
   "36055": {
@@ -47,8 +73,8 @@
     "date": "2026-12-07",
     "time": "14:36",
     "caption": "High Falls",
-    "thumb": "img/thumb/36055.jpg?v=1796798869",
-    "full": "img/full/36055.jpg?v=1796798869",
+    "thumb": "img/thumb/36055.jpg?v=1797290839",
+    "full": "img/full/36055.jpg?v=1797290839",
     "source": "IMG_4568.JPEG"
   },
   "36069": {
@@ -60,8 +86,8 @@
     "date": "2026-12-07",
     "time": "16:18",
     "caption": "Canandaigua City Pier",
-    "thumb": "img/thumb/36069.jpg?v=1796798869",
-    "full": "img/full/36069.jpg?v=1796798869",
+    "thumb": "img/thumb/36069.jpg?v=1797290839",
+    "full": "img/full/36069.jpg?v=1797290839",
     "source": "IMG_4623.JPEG"
   },
   "36073": {
@@ -73,8 +99,8 @@
     "date": "2026-12-07",
     "time": "13:33",
     "caption": "Lakeside State Park",
-    "thumb": "img/thumb/36073.jpg?v=1796798869",
-    "full": "img/full/36073.jpg?v=1796798869",
+    "thumb": "img/thumb/36073.jpg?v=1797290838",
+    "full": "img/full/36073.jpg?v=1797290838",
     "source": "IMG_4533.JPEG"
   },
   "36089": {
@@ -86,8 +112,8 @@
     "date": "2026-12-08",
     "time": "13:40",
     "caption": "The Narrows at Stone Valley",
-    "thumb": "img/thumb/36089.jpg?v=1796798869",
-    "full": "img/full/36089.jpg?v=1796798869",
+    "thumb": "img/thumb/36089.jpg?v=1797290839",
+    "full": "img/full/36089.jpg?v=1797290839",
     "source": "IMG_4698.JPEG"
   },
   "36097": {
@@ -99,8 +125,8 @@
     "date": "2026-12-02",
     "time": "14:46",
     "caption": "Shequaga Falls",
-    "thumb": "img/thumb/36097.jpg?v=1796798868",
-    "full": "img/full/36097.jpg?v=1796798868",
+    "thumb": "img/thumb/36097.jpg?v=1797290838",
+    "full": "img/full/36097.jpg?v=1797290838",
     "source": "IMG_4320.JPEG"
   },
   "36099": {
@@ -112,9 +138,22 @@
     "date": "2026-12-02",
     "time": "12:33",
     "caption": "Lock on the Cayuga and Seneca Canal",
-    "thumb": "img/thumb/36099.jpg?v=1796798868",
-    "full": "img/full/36099.jpg?v=1796798868",
+    "thumb": "img/thumb/36099.jpg?v=1797290838",
+    "full": "img/full/36099.jpg?v=1797290838",
     "source": "IMG_4268.JPEG"
+  },
+  "36109": {
+    "county": "Tompkins County",
+    "state": "NY",
+    "state_name": "New York",
+    "lat": 42.536511,
+    "lon": -76.610039,
+    "date": "2026-12-14",
+    "time": "12:18",
+    "caption": "",
+    "thumb": "img/thumb/36109.jpg?v=1797290840",
+    "full": "img/full/36109.jpg?v=1797290840",
+    "source": "IMG_4839.JPEG"
   },
   "36117": {
     "county": "Wayne County",
@@ -125,8 +164,8 @@
     "date": "2026-12-07",
     "time": "11:00",
     "caption": "Chimney Bluffs State Park",
-    "thumb": "img/thumb/36117.jpg?v=1796798868",
-    "full": "img/full/36117.jpg?v=1796798868",
+    "thumb": "img/thumb/36117.jpg?v=1797290838",
+    "full": "img/full/36117.jpg?v=1797290838",
     "source": "IMG_4487.JPEG"
   },
   "36123": {
@@ -138,8 +177,8 @@
     "date": "2026-12-02",
     "time": "15:36",
     "caption": "Seneca Falls",
-    "thumb": "img/thumb/36123.jpg?v=1796798868",
-    "full": "img/full/36123.jpg?v=1796798868",
+    "thumb": "img/thumb/36123.jpg?v=1797290838",
+    "full": "img/full/36123.jpg?v=1797290838",
     "source": "IMG_4328.JPEG"
   },
   "50027": {
@@ -151,8 +190,8 @@
     "date": "2026-11-02",
     "time": "16:15",
     "caption": "Deweys Mills Dam",
-    "thumb": "img/thumb/50027.jpg?v=1796798868",
-    "full": "img/full/50027.jpg?v=1796798868",
+    "thumb": "img/thumb/50027.jpg?v=1797290837",
+    "full": "img/full/50027.jpg?v=1797290837",
     "source": "IMG_4171.JPEG"
   }
 }

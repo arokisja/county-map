@@ -10,6 +10,10 @@ For each photo it:
   3. saves a small thumbnail (img/thumb/) and a larger web copy (img/full/),
   4. records everything in data/photos.json under the county's 5-digit FIPS code.
 
+Photos can be .JPG, .HEIC (iPhone), .PNG and more. Whatever goes in, the web
+copies always come out as sRGB JPEGs, the one format and color space every
+browser shows the same way.
+
 Run it from this folder:
     python process_photos.py              normal run
     python process_photos.py --replace    let a new photo replace a county's existing photo
@@ -20,6 +24,7 @@ Fixing locations, dates or adding captions: edit manual_locations.csv (see READM
 
 import argparse
 import csv
+import io
 import json
 import sys
 import time
@@ -30,11 +35,13 @@ from datetime import datetime
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageOps
+    from PIL import Image, ImageCms, ImageOps
 except ImportError:
     sys.exit("Pillow isn't installed. Run:  python -m pip install -r requirements.txt")
 
 # iPhone photos are often .HEIC; this add-on lets Pillow open them.
+# It also applies the photo's rotation while decoding and resets the EXIF
+# orientation tag, so exif_transpose() below won't rotate HEICs a second time.
 try:
     from pillow_heif import register_heif_opener
     register_heif_opener()
@@ -252,16 +259,46 @@ def load_manual():
 
 
 # ---------- Saving images ----------
+SRGB_PROFILE = ImageCms.createProfile("sRGB")
+
+
+def to_srgb(img):
+    """Return an 8-bit RGB copy of img with its colors converted to sRGB.
+
+    iPhone photos (both .HEIC and .JPG) are usually stored in the wider
+    "Display P3" color space. The web copies below are saved without color
+    profiles, so browsers read them as sRGB; without this conversion, P3
+    photos would look slightly dull and washed out on the site.
+    """
+    icc = img.info.get("icc_profile")
+    if img.mode not in ("RGB", "L"):
+        img = img.convert("RGBA" if "A" in img.getbands() else "RGB")
+    if img.mode == "RGBA":
+        # Flatten any transparency (from PNGs) onto white
+        flat = Image.new("RGB", img.size, (255, 255, 255))
+        flat.paste(img, mask=img.getchannel("A"))
+        img = flat
+    img = img.convert("RGB")
+    if icc:
+        try:
+            src_profile = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+            img = ImageCms.profileToProfile(img, src_profile, SRGB_PROFILE, outputMode="RGB")
+        except Exception as err:
+            print(f"  ! couldn't convert the color profile ({err}); using the colors as-is")
+    return img
+
+
 def save_web_images(img, fips):
     img = ImageOps.exif_transpose(img)      # rotate phone photos the right way up
-    img = img.convert("RGB")
+    img = to_srgb(img)                      # same colors in every browser
     THUMB_DIR.mkdir(parents=True, exist_ok=True)
     FULL_DIR.mkdir(parents=True, exist_ok=True)
 
     for folder, size in ((FULL_DIR, FULL_SIZE), (THUMB_DIR, THUMB_SIZE)):
         copy = img.copy()
         copy.thumbnail((size, size), Image.LANCZOS)
-        # Saved without EXIF, so the web copies don't carry your phone's metadata
+        # Saved as plain sRGB JPEG without EXIF, so every browser can show it
+        # and the web copies don't carry your phone's metadata
         copy.save(folder / f"{fips}.jpg", "JPEG", quality=JPEG_QUALITY, optimize=True, progressive=True)
 
     # "?v=..." makes browsers fetch the new image if you replace a photo
@@ -299,8 +336,8 @@ def main():
         return
 
     if not HEIC_SUPPORTED and any(p.suffix.lower() in (".heic", ".heif") for p in files):
-        print("  ! Found .HEIC photos but pillow-heif isn't installed; they'll be skipped.\n"
-              "    Fix: python -m pip install pillow-heif")
+        print("  ! Found .HEIC photos but pillow-heif isn't installed, so they can't be opened.\n"
+              "    Fix: python -m pip install pillow-heif   (then run this again)\n")
 
     # Clear out the sample photos that came with the project
     demo = [f for f, entry in data.items() if entry.get("demo")]
@@ -331,7 +368,10 @@ def main():
         try:
             img = Image.open(photo_path)
         except Exception as err:
-            problems.append(f"{photo_path.name}: couldn't open it ({err})")
+            hint = ""
+            if photo_path.suffix.lower() in (".heic", ".heif") and not HEIC_SUPPORTED:
+                hint = " Install pillow-heif to open .HEIC photos."
+            problems.append(f"{photo_path.name}: couldn't open it ({err}).{hint}")
             continue
 
         lat, lon, date, taken_time = read_exif(img)
