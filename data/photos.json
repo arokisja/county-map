@@ -8,9 +8,22 @@
     "date": "2026-06-01",
     "time": "00:07",
     "caption": "Baker Library at Dartmouth College",
-    "thumb": "img/thumb/33009.jpg?v=1797293045",
-    "full": "img/full/33009.jpg?v=1797293045",
+    "thumb": "img/thumb/33009.jpg?v=1797404601",
+    "full": "img/full/33009.jpg?v=1797404601",
     "source": "IMG_2375.JPEG"
+  },
+  "36003": {
+    "county": "Allegany County",
+    "state": "NY",
+    "state_name": "New York",
+    "lat": 42.048492,
+    "lon": -77.924408,
+    "date": "2026-12-15",
+    "time": "15:39",
+    "caption": "Horse and buggy, Stone Dam Road",
+    "thumb": "img/thumb/36003.jpg?v=1797404605",
+    "full": "img/full/36003.jpg?v=1797404605",
+    "source": "IMG_5169.HEIC"
   },
   "36011": {
     "county": "Cayuga County",
@@ -20,9 +33,9 @@
     "lon": -76.342981,
     "date": "2026-12-14",
     "time": "10:37",
-    "caption": "",
-    "thumb": "img/thumb/36011.jpg?v=1797290840",
-    "full": "img/full/36011.jpg?v=1797290840",
+    "caption": "Carpenter Falls",
+    "thumb": "img/thumb/36011.jpg?v=1797404604",
+    "full": "img/full/36011.jpg?v=1797404604",
     "source": "IMG_4808.HEIC"
   },
   "36023": {
@@ -34,8 +47,8 @@
     "date": "2026-12-14",
     "time": "15:31",
     "caption": "Tinker Falls",
-    "thumb": "img/thumb/36023.jpg?v=1797293049",
-    "full": "img/full/36023.jpg?v=1797293049",
+    "thumb": "img/thumb/36023.jpg?v=1797404604",
+    "full": "img/full/36023.jpg?v=1797404604",
     "source": "IMG_4921.JPEG"
   },
   "36045": {
@@ -47,8 +60,8 @@
     "date": "2026-12-08",
     "time": "16:09",
     "caption": "Eel Bay, Wellesley Island State Park",
-    "thumb": "img/thumb/36045.jpg?v=1797293048",
-    "full": "img/full/36045.jpg?v=1797293048",
+    "thumb": "img/thumb/36045.jpg?v=1797404604",
+    "full": "img/full/36045.jpg?v=1797404604",
     "source": "IMG_4753.JPEG"
   },
   "36049": {
@@ -60,9 +73,22 @@
     "date": "2026-12-08",
     "time": "10:33",
     "caption": "Maple Ridge Wind Farm",
-    "thumb": "img/thumb/36049.jpg?v=1797293048",
-    "full": "img/full/36049.jpg?v=1797293048",
+    "thumb": "img/thumb/36049.jpg?v=1797404603",
+    "full": "img/full/36049.jpg?v=1797404603",
     "source": "IMG_4628.JPEG"
+  },
+  "36051": {
+    "county": "Livingston County",
+    "state": "NY",
+    "state_name": "New York",
+    "lat": 42.72145,
+    "lon": -77.927139,
+    "date": "2026-12-15",
+    "time": "11:38",
+    "caption": "Hogsback Overlook, Letchworth State Park",
+    "thumb": "img/thumb/36051.jpg?v=1797404604",
+    "full": "img/full/36051.jpg?v=1797404604",
+    "source": "IMG_4981.JPEG"
   },
   "36055": {
     "county": "Monroe County",
@@ -73,8 +99,8 @@
     "date": "2026-12-07",
     "time": "14:36",
     "caption": "High Falls",
-    "thumb": "img/thumb/36055.jpg?v=1797293047",
-    "full": "img/full/36055.jpg?v=1797293047",
+    "thumb": "img/thumb/36055.jpg?v=1797404603",
+    "full": "img/full/36055.jpg?v=1797404603",
     "source": "IMG_4568.JPEG"
   },
   "36069": {
@@ -86,8 +112,8 @@
     "date": "2026-12-07",
     "time": "16:18",
     "caption": "Canandaigua City Pier",
-    "thumb": "img/thumb/36069.jpg?v=1797293047",
-    "full": "img/full/36069.jpg?v=1797293047",
+    "thumb": "img/thumb/36069.jpg?v=1797404603",
+    "full": "img/full/36069.jpg?v=1797404603",
     "source": "IMG_4623.JPEG"
   },
   "36073": {
@@ -99,8 +125,8 @@
     "date": "2026-12-07",
     "time": "13:33",
     "caption": "Lakeside State Park",
-    "thumb": "img/thumb/36073.jpg?v=1797293047",
-    "full": "img/full/36073.jpg?v=1797293047",
+    "thumb": "img/thumb/36073.jpg?v=1797404603",
+    "full": "img/full/36073.jpg?v=1797404603",
     "source": "IMG_4533.JPEG"
   },
   "36089": {
@@ -112,8 +138,8 @@
     "date": "2026-12-08",
     "time": "13:40",
     "caption": "The Narrows at Stone Valley",
-    "thumb": "img/thumb/36089.jpg?v=1797293048",
-    "full": "img/full/36089.jpg?v=1797293048",
+    "thumb": "img/thumb/36089.jpg?v=1797404603",
+    "full": "img/full/36089.jpg?v=1797404603",
     "source": "IMG_4698.JPEG"
   },
   "36097": {
@@ -125,8 +151,8 @@
     "date": "2026-12-02",
     "time": "14:46",
     "caption": "Shequaga Falls",
-    "thumb": "img/thumb/36097.jpg?v=1797293046",
-    "full": "img/full/36097.jpg?v=1797293046",
+    "thumb": "img/thumb/36097.jpg?v=1797404602",
+    "full": "img/full/36097.jpg?v=1797404602",
     "source": "IMG_4320.JPEG"
   },
   "36099": {
@@ -138,8 +164,8 @@
     "date": "2026-12-02",
     "time": "12:33",
     "caption": "Lock on the Cayuga and Seneca Canal",
-    "thumb": "img/thumb/36099.jpg?v=1797293046",
-    "full": "img/full/36099.jpg?v=1797293046",
+    "thumb": "img/thumb/36099.jpg?v=1797404602",
+    "full": "img/full/36099.jpg?v=1797404602",
     "source": "IMG_4268.JPEG"
   },
   "36109": {
@@ -151,8 +177,8 @@
     "date": "2026-12-14",
     "time": "12:18",
     "caption": "Taughannock Falls",
-    "thumb": "img/thumb/36109.jpg?v=1797293049",
-    "full": "img/full/36109.jpg?v=1797293049",
+    "thumb": "img/thumb/36109.jpg?v=1797404604",
+    "full": "img/full/36109.jpg?v=1797404604",
     "source": "IMG_4839.JPEG"
   },
   "36117": {
@@ -164,9 +190,22 @@
     "date": "2026-12-07",
     "time": "10:58",
     "caption": "Chimney Bluffs State Park",
-    "thumb": "img/thumb/36117.jpg?v=1797293046",
-    "full": "img/full/36117.jpg?v=1797293046",
+    "thumb": "img/thumb/36117.jpg?v=1797404602",
+    "full": "img/full/36117.jpg?v=1797404602",
     "source": "IMG_4473.JPEG"
+  },
+  "36121": {
+    "county": "Wyoming County",
+    "state": "NY",
+    "state_name": "New York",
+    "lat": 42.588306,
+    "lon": -78.0354,
+    "date": "2026-12-15",
+    "time": "12:32",
+    "caption": "Inspiration Point, Letchworth State Park",
+    "thumb": "img/thumb/36121.jpg?v=1797404604",
+    "full": "img/full/36121.jpg?v=1797404604",
+    "source": "IMG_5062.JPEG"
   },
   "36123": {
     "county": "Yates County",
@@ -177,8 +216,8 @@
     "date": "2026-12-02",
     "time": "15:36",
     "caption": "Seneca Mills Falls",
-    "thumb": "img/thumb/36123.jpg?v=1797293046",
-    "full": "img/full/36123.jpg?v=1797293046",
+    "thumb": "img/thumb/36123.jpg?v=1797404602",
+    "full": "img/full/36123.jpg?v=1797404602",
     "source": "IMG_4328.JPEG"
   },
   "50027": {
@@ -190,8 +229,8 @@
     "date": "2026-11-02",
     "time": "16:15",
     "caption": "Deweys Mills Dam",
-    "thumb": "img/thumb/50027.jpg?v=1797293046",
-    "full": "img/full/50027.jpg?v=1797293046",
+    "thumb": "img/thumb/50027.jpg?v=1797404601",
+    "full": "img/full/50027.jpg?v=1797404601",
     "source": "IMG_4171.JPEG"
   }
 }
