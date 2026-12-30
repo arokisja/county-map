@@ -8,9 +8,35 @@
     "date": "2026-12-28",
     "time": "14:25",
     "caption": "Canyon Falls",
-    "thumb": "img/thumb/26013.jpg?v=1798525809",
-    "full": "img/full/26013.jpg?v=1798525809",
+    "thumb": "img/thumb/26013.jpg?v=1798607850",
+    "full": "img/full/26013.jpg?v=1798607850",
     "source": "IMG_6330.HEIC"
+  },
+  "26061": {
+    "county": "Houghton County",
+    "state": "MI",
+    "state_name": "Michigan",
+    "lat": 47.124578,
+    "lon": -88.580086,
+    "date": "2026-12-29",
+    "time": "17:28",
+    "caption": "Portage Lake Lift Bridge, Houghton",
+    "thumb": "img/thumb/26061.jpg?v=1798607852",
+    "full": "img/full/26061.jpg?v=1798607852",
+    "source": "IMG_6461.HEIC"
+  },
+  "26083": {
+    "county": "Keweenaw County",
+    "state": "MI",
+    "state_name": "Michigan",
+    "lat": 47.459847,
+    "lon": -88.159692,
+    "date": "2026-12-29",
+    "time": "15:32",
+    "caption": "Eagle Harbor Lighthouse",
+    "thumb": "img/thumb/26083.jpg?v=1798607851",
+    "full": "img/full/26083.jpg?v=1798607851",
+    "source": "IMG_6386.HEIC"
   },
   "26103": {
     "county": "Marquette County",
@@ -21,8 +47,8 @@
     "date": "2026-12-26",
     "time": "16:49",
     "caption": "Lake Superior shoreline from Sugarloaf Mountain",
-    "thumb": "img/thumb/26103.jpg?v=1798525807",
-    "full": "img/full/26103.jpg?v=1798525807",
+    "thumb": "img/thumb/26103.jpg?v=1798607849",
+    "full": "img/full/26103.jpg?v=1798607849",
     "source": "IMG_6237.HEIC"
   },
   "33009": {
@@ -34,8 +60,8 @@
     "date": "2026-06-01",
     "time": "00:07",
     "caption": "Baker Library at Dartmouth College",
-    "thumb": "img/thumb/33009.jpg?v=1798525793",
-    "full": "img/full/33009.jpg?v=1798525793",
+    "thumb": "img/thumb/33009.jpg?v=1798607838",
+    "full": "img/full/33009.jpg?v=1798607838",
     "source": "IMG_2375.JPEG"
   },
   "36003": {
@@ -47,8 +73,8 @@
     "date": "2026-12-15",
     "time": "15:39",
     "caption": "Horse and buggy, Stone Dam Road",
-    "thumb": "img/thumb/36003.jpg?v=1798525800",
-    "full": "img/full/36003.jpg?v=1798525800",
+    "thumb": "img/thumb/36003.jpg?v=1798607843",
+    "full": "img/full/36003.jpg?v=1798607843",
     "source": "IMG_5169.HEIC"
   },
   "36007": {
@@ -60,8 +86,8 @@
     "date": "2026-12-17",
     "time": "16:52",
     "caption": "William Hill Park",
-    "thumb": "img/thumb/36007.jpg?v=1798525801",
-    "full": "img/full/36007.jpg?v=1798525801",
+    "thumb": "img/thumb/36007.jpg?v=1798607844",
+    "full": "img/full/36007.jpg?v=1798607844",
     "source": "IMG_5445.JPEG"
   },
   "36011": {
@@ -73,8 +99,8 @@
     "date": "2026-12-14",
     "time": "10:37",
     "caption": "Carpenter Falls",
-    "thumb": "img/thumb/36011.jpg?v=1798525798",
-    "full": "img/full/36011.jpg?v=1798525798",
+    "thumb": "img/thumb/36011.jpg?v=1798607841",
+    "full": "img/full/36011.jpg?v=1798607841",
     "source": "IMG_4808.HEIC"
   },
   "36015": {
@@ -86,8 +112,8 @@
     "date": "2026-12-17",
     "time": "14:42",
     "caption": "Harris Hill Overlook",
-    "thumb": "img/thumb/36015.jpg?v=1798525801",
-    "full": "img/full/36015.jpg?v=1798525801",
+    "thumb": "img/thumb/36015.jpg?v=1798607843",
+    "full": "img/full/36015.jpg?v=1798607843",
     "source": "IMG_5384.JPEG"
   },
   "36023": {
@@ -99,8 +125,8 @@
     "date": "2026-12-14",
     "time": "15:31",
     "caption": "Tinker Falls",
-    "thumb": "img/thumb/36023.jpg?v=1798525799",
-    "full": "img/full/36023.jpg?v=1798525799",
+    "thumb": "img/thumb/36023.jpg?v=1798607842",
+    "full": "img/full/36023.jpg?v=1798607842",
     "source": "IMG_4921.JPEG"
   },
   "36025": {
@@ -112,8 +138,8 @@
     "date": "2026-12-21",
     "time": "16:21",
     "caption": "Palmer Hill Overlook",
-    "thumb": "img/thumb/36025.jpg?v=1798525803",
-    "full": "img/full/36025.jpg?v=1798525803",
+    "thumb": "img/thumb/36025.jpg?v=1798607845",
+    "full": "img/full/36025.jpg?v=1798607845",
     "source": "IMG_5718.HEIC"
   },
   "36029": {
@@ -125,8 +151,8 @@
     "date": "2026-12-18",
     "time": "13:23",
     "caption": "The Lake & Rail Grain Elevator, Buffalo River",
-    "thumb": "img/thumb/36029.jpg?v=1798525802",
-    "full": "img/full/36029.jpg?v=1798525802",
+    "thumb": "img/thumb/36029.jpg?v=1798607844",
+    "full": "img/full/36029.jpg?v=1798607844",
     "source": "IMG_5502.JPEG"
   },
   "36037": {
@@ -138,8 +164,8 @@
     "date": "2026-12-18",
     "time": "11:26",
     "caption": "Mill Street Park",
-    "thumb": "img/thumb/36037.jpg?v=1798525802",
-    "full": "img/full/36037.jpg?v=1798525802",
+    "thumb": "img/thumb/36037.jpg?v=1798607844",
+    "full": "img/full/36037.jpg?v=1798607844",
     "source": "IMG_5480.JPEG"
   },
   "36045": {
@@ -151,8 +177,8 @@
     "date": "2026-12-08",
     "time": "16:09",
     "caption": "Eel Bay, Wellesley Island State Park",
-    "thumb": "img/thumb/36045.jpg?v=1798525797",
-    "full": "img/full/36045.jpg?v=1798525797",
+    "thumb": "img/thumb/36045.jpg?v=1798607841",
+    "full": "img/full/36045.jpg?v=1798607841",
     "source": "IMG_4753.JPEG"
   },
   "36049": {
@@ -164,8 +190,8 @@
     "date": "2026-12-08",
     "time": "10:33",
     "caption": "Maple Ridge Wind Farm",
-    "thumb": "img/thumb/36049.jpg?v=1798525797",
-    "full": "img/full/36049.jpg?v=1798525797",
+    "thumb": "img/thumb/36049.jpg?v=1798607840",
+    "full": "img/full/36049.jpg?v=1798607840",
     "source": "IMG_4628.JPEG"
   },
   "36051": {
@@ -177,8 +203,8 @@
     "date": "2026-12-15",
     "time": "11:38",
     "caption": "Hogsback Overlook, Letchworth State Park",
-    "thumb": "img/thumb/36051.jpg?v=1798525799",
-    "full": "img/full/36051.jpg?v=1798525799",
+    "thumb": "img/thumb/36051.jpg?v=1798607842",
+    "full": "img/full/36051.jpg?v=1798607842",
     "source": "IMG_4981.JPEG"
   },
   "36055": {
@@ -190,8 +216,8 @@
     "date": "2026-12-07",
     "time": "14:36",
     "caption": "High Falls",
-    "thumb": "img/thumb/36055.jpg?v=1798525796",
-    "full": "img/full/36055.jpg?v=1798525796",
+    "thumb": "img/thumb/36055.jpg?v=1798607840",
+    "full": "img/full/36055.jpg?v=1798607840",
     "source": "IMG_4568.JPEG"
   },
   "36057": {
@@ -203,8 +229,8 @@
     "date": "2026-12-22",
     "time": "12:29",
     "caption": "Schoharie Aqueduct ruins, Schoharie Creek",
-    "thumb": "img/thumb/36057.jpg?v=1798525803",
-    "full": "img/full/36057.jpg?v=1798525803",
+    "thumb": "img/thumb/36057.jpg?v=1798607845",
+    "full": "img/full/36057.jpg?v=1798607845",
     "source": "IMG_5800.HEIC"
   },
   "36063": {
@@ -216,8 +242,8 @@
     "date": "2026-12-24",
     "time": "12:21",
     "caption": "Niagara Falls State Park",
-    "thumb": "img/thumb/36063.jpg?v=1798525806",
-    "full": "img/full/36063.jpg?v=1798525806",
+    "thumb": "img/thumb/36063.jpg?v=1798607848",
+    "full": "img/full/36063.jpg?v=1798607848",
     "source": "IMG_6053.HEIC"
   },
   "36069": {
@@ -229,8 +255,8 @@
     "date": "2026-12-07",
     "time": "16:18",
     "caption": "Canandaigua City Pier",
-    "thumb": "img/thumb/36069.jpg?v=1798525796",
-    "full": "img/full/36069.jpg?v=1798525796",
+    "thumb": "img/thumb/36069.jpg?v=1798607840",
+    "full": "img/full/36069.jpg?v=1798607840",
     "source": "IMG_4623.JPEG"
   },
   "36073": {
@@ -242,8 +268,8 @@
     "date": "2026-12-07",
     "time": "13:33",
     "caption": "Lakeside State Park",
-    "thumb": "img/thumb/36073.jpg?v=1798525795",
-    "full": "img/full/36073.jpg?v=1798525795",
+    "thumb": "img/thumb/36073.jpg?v=1798607840",
+    "full": "img/full/36073.jpg?v=1798607840",
     "source": "IMG_4533.JPEG"
   },
   "36077": {
@@ -255,8 +281,8 @@
     "date": "2026-12-21",
     "time": "12:11",
     "caption": "Hyde Hall Covered Bridge, Glimmerglass State Park",
-    "thumb": "img/thumb/36077.jpg?v=1798525802",
-    "full": "img/full/36077.jpg?v=1798525802",
+    "thumb": "img/thumb/36077.jpg?v=1798607845",
+    "full": "img/full/36077.jpg?v=1798607845",
     "source": "IMG_5559.JPEG"
   },
   "36089": {
@@ -268,8 +294,8 @@
     "date": "2026-12-08",
     "time": "13:40",
     "caption": "The Narrows at Stone Valley",
-    "thumb": "img/thumb/36089.jpg?v=1798525797",
-    "full": "img/full/36089.jpg?v=1798525797",
+    "thumb": "img/thumb/36089.jpg?v=1798607841",
+    "full": "img/full/36089.jpg?v=1798607841",
     "source": "IMG_4698.JPEG"
   },
   "36093": {
@@ -281,8 +307,8 @@
     "date": "2026-12-22",
     "time": "13:52",
     "caption": "Upper Plotter Kill Falls",
-    "thumb": "img/thumb/36093.jpg?v=1798525804",
-    "full": "img/full/36093.jpg?v=1798525804",
+    "thumb": "img/thumb/36093.jpg?v=1798607846",
+    "full": "img/full/36093.jpg?v=1798607846",
     "source": "IMG_5872.HEIC"
   },
   "36095": {
@@ -294,8 +320,8 @@
     "date": "2026-12-22",
     "time": "16:05",
     "caption": "Schoharie Valley from Vroman's Nose",
-    "thumb": "img/thumb/36095.jpg?v=1798525805",
-    "full": "img/full/36095.jpg?v=1798525805",
+    "thumb": "img/thumb/36095.jpg?v=1798607847",
+    "full": "img/full/36095.jpg?v=1798607847",
     "source": "IMG_6010.HEIC"
   },
   "36097": {
@@ -307,8 +333,8 @@
     "date": "2026-12-02",
     "time": "14:46",
     "caption": "Shequaga Falls",
-    "thumb": "img/thumb/36097.jpg?v=1798525794",
-    "full": "img/full/36097.jpg?v=1798525794",
+    "thumb": "img/thumb/36097.jpg?v=1798607839",
+    "full": "img/full/36097.jpg?v=1798607839",
     "source": "IMG_4320.JPEG"
   },
   "36099": {
@@ -320,8 +346,8 @@
     "date": "2026-12-02",
     "time": "12:33",
     "caption": "Lock on the Cayuga and Seneca Canal",
-    "thumb": "img/thumb/36099.jpg?v=1798525794",
-    "full": "img/full/36099.jpg?v=1798525794",
+    "thumb": "img/thumb/36099.jpg?v=1798607839",
+    "full": "img/full/36099.jpg?v=1798607839",
     "source": "IMG_4268.JPEG"
   },
   "36101": {
@@ -333,8 +359,8 @@
     "date": "2026-12-17",
     "time": "11:17",
     "caption": "Keuka Lake Vineyards",
-    "thumb": "img/thumb/36101.jpg?v=1798525800",
-    "full": "img/full/36101.jpg?v=1798525800",
+    "thumb": "img/thumb/36101.jpg?v=1798607843",
+    "full": "img/full/36101.jpg?v=1798607843",
     "source": "IMG_5193.JPEG"
   },
   "36107": {
@@ -346,8 +372,8 @@
     "date": "2026-12-17",
     "time": "16:20",
     "caption": "Owego Riverfront",
-    "thumb": "img/thumb/36107.jpg?v=1798525801",
-    "full": "img/full/36107.jpg?v=1798525801",
+    "thumb": "img/thumb/36107.jpg?v=1798607843",
+    "full": "img/full/36107.jpg?v=1798607843",
     "source": "IMG_5432.JPEG"
   },
   "36109": {
@@ -359,8 +385,8 @@
     "date": "2026-12-14",
     "time": "12:18",
     "caption": "Taughannock Falls",
-    "thumb": "img/thumb/36109.jpg?v=1798525798",
-    "full": "img/full/36109.jpg?v=1798525798",
+    "thumb": "img/thumb/36109.jpg?v=1798607842",
+    "full": "img/full/36109.jpg?v=1798607842",
     "source": "IMG_4839.JPEG"
   },
   "36117": {
@@ -372,8 +398,8 @@
     "date": "2026-12-07",
     "time": "10:58",
     "caption": "Chimney Bluffs State Park",
-    "thumb": "img/thumb/36117.jpg?v=1798525795",
-    "full": "img/full/36117.jpg?v=1798525795",
+    "thumb": "img/thumb/36117.jpg?v=1798607839",
+    "full": "img/full/36117.jpg?v=1798607839",
     "source": "IMG_4473.JPEG"
   },
   "36121": {
@@ -385,8 +411,8 @@
     "date": "2026-12-15",
     "time": "12:32",
     "caption": "Inspiration Point, Letchworth State Park",
-    "thumb": "img/thumb/36121.jpg?v=1798525799",
-    "full": "img/full/36121.jpg?v=1798525799",
+    "thumb": "img/thumb/36121.jpg?v=1798607842",
+    "full": "img/full/36121.jpg?v=1798607842",
     "source": "IMG_5062.JPEG"
   },
   "36123": {
@@ -398,8 +424,8 @@
     "date": "2026-12-02",
     "time": "15:36",
     "caption": "Seneca Mills Falls",
-    "thumb": "img/thumb/36123.jpg?v=1798525795",
-    "full": "img/full/36123.jpg?v=1798525795",
+    "thumb": "img/thumb/36123.jpg?v=1798607839",
+    "full": "img/full/36123.jpg?v=1798607839",
     "source": "IMG_4328.JPEG"
   },
   "50027": {
@@ -411,8 +437,8 @@
     "date": "2026-11-02",
     "time": "16:15",
     "caption": "Deweys Mills Dam",
-    "thumb": "img/thumb/50027.jpg?v=1798525793",
-    "full": "img/full/50027.jpg?v=1798525793",
+    "thumb": "img/thumb/50027.jpg?v=1798607838",
+    "full": "img/full/50027.jpg?v=1798607838",
     "source": "IMG_4171.JPEG"
   }
 }
